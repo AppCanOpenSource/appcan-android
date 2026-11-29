@@ -10,33 +10,20 @@ QQ交流群：173758265
 
 
 
-### 生成引擎包步骤：
+### 开发环境与 System 引擎出包
 
-1. 新建Android Studio工程`Engine_AppCan`
+开发工程使用 Gradle 9.6.0、AGP 9.4.1、JDK 17 和 AppCan Gradle 插件 2.7.0。将 Android Studio 的 Gradle JDK 设为 JDK 17。
 
-2. clone 引擎代码到工程`Engine_AppCan`
+克隆后直接打开仓库根目录。本仓库不跟踪 Gradle Wrapper，首次使用时在根目录用本机的 Gradle 9.6.0 生成：
 
-   ```sh
-   git clone https://github.com/AppCanOpenSource/appcan-android.git
-   ```
+```sh
+gradle wrapper --gradle-version 9.6.0 --distribution-type bin
+./gradlew :Engine:buildSystemEngine
+```
 
-3. 编辑工程根目录下的`settings.gradle`,在下面添加一行：
-   ```groovy
-   include ':appcan-android:Engine'
-   ```
+也可以在 `Engine` 目录运行 `../gradlew buildSystemEngine`。产物位于 `Engine/build/outputs/engine`。如需调整引擎包说明，编辑 `en_baseEngineProject/androidEngine.xml` 的 `description`。
 
-4. 按需修改引擎代码
-
-5. 编辑`appcan-android/en_baseEngineProject/androidEngine.xml`里面的`description`信息，其他的不要改动
-
-6. 在Android Studio自带的`Terminal`输入
-
-   ```shell
-   gradle buildEngine
-   ```
-
-7. 编译完成后，生成的引擎包在`appcan-android/Engine/build/outputs/engine`目录下
-
+目前只维护 System 内核。X5 和 Crosswalk 源码保留，暂不支持出包。上述构建工具链用于引擎开发工程，`en_baseEngineProject/WebkitCorePalm` 仍沿用原有打包工具链。
 
 
 ### 目录结构
@@ -106,7 +93,7 @@ QQ交流群：173758265
 
 ### AppCan Gradle插件
 
-一般情况下生成引擎只需要调用`gradle buildSystemEngine` 就可以生成系统内核的默认引擎包，如果有其他需要可以调用其他的task。目前提供的task有：
+当前出包请使用上面的 System 命令。以下任务和示例为历史参考：
 
 - **build{Flavor}Engine**：生成对应flavor的引擎
 
@@ -181,13 +168,13 @@ QQ交流群：173758265
   applicationId 'org.zywx.wbpalmstar.widgetone.uex'
   ```
 
-### 已经适配到AndroidStudio Giraffe 2022.3.1 Patch 3开发环境（截至2024.1.25）
+### 历史开发环境适配记录（截至 2024.1.25）
   ​
-> 后续更高的gradle版本，升级原理相同，本文档更新不及时的话，开发者可以自行更新工程配置。但是gradle版本更新过高可能会导致引擎出包脚本使用的gradle插件不兼容，需要等待后续进行适配。目前经过完整测试的是可以适配到GradleWrapper 7.6.3 + AGBT 7.4.2。
+> 以下配置适用于对应的历史源码版本。当前配置见文首「开发环境与 System 引擎出包」。
 
 #### 1. 版本对应推荐
 
-目前，本工程的默认配置为适配AS3.5.0，Gradle版本为5.4.1，AndroidGradle构建插件版本为3.5.0。如果开发者没有升级AndroidStudio，按照以下操作降级：
+旧版工程曾使用 Android Studio 3.5.0、Gradle 5.4.1 和 AGP 3.5.0。以下为当时的降级操作：
 
 - 修改Engine/gradle/wrapper/gradle-wrapper.properties，其中版本改为4.1；
 

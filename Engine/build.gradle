@@ -1,15 +1,15 @@
 buildscript {
     repositories {
-        jcenter()
+        mavenCentral()
         google()
         maven {
             url 'https://raw.githubusercontent.com/android-plugin/mvn-repo/master/'
         }
     }
     dependencies {
-        classpath 'com.android.tools.build:gradle:7.4.2'
+        classpath 'com.android.tools.build:gradle:9.4.1'
 //        classpath fileTree(dir: '../gradle-plugin', include: '*.jar')
-        classpath 'org.appcan.gradle.plugins:appcan-gradle-plugin:2.6.1'
+        classpath 'org.appcan.gradle.plugins:appcan-gradle-plugin:2.7.0'
     }
 }
 
@@ -17,8 +17,8 @@ apply plugin: 'com.android.application'
 apply plugin: 'appcan'
 
 android {
+    namespace 'org.zywx.wbpalmstar.widgetone.uex'
     compileSdkVersion 30
-    buildToolsVersion '30.0.3'
     packagingOptions {
         exclude 'META-INF/MANIFEST.MF'
         exclude 'META-INF/LICENSE.txt'
@@ -92,7 +92,7 @@ android {
 }
 
 repositories {
-    jcenter()
+    mavenCentral()
     google()
     flatDir {
         dirs 'libs','src/crosswalk/libs'
